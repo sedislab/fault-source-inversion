@@ -1,0 +1,19 @@
+# Everything needed for the tests, the synthetic benchmark and evaluation on the corpora.
+# Tested with Python 3.13, torch 2.8.0 and torch_geometric 2.7.0.
+# Upper limits matter: torch_geometric 2.8.1 does not import with torch 2.16.
+# Regenerating the corpora also needs Isaac Lab 2.3.x (see docs/REPRODUCE.md), which is not installed here.
+torch>=2.2,<2.9
+torch_geometric>=2.5,<2.8
+numpy>=1.26,<2.4
+scipy>=1.11,<1.17
+pandas>=2.0,<3
+scikit-learn>=1.4,<1.8
+networkx>=3.1,<4
+matplotlib>=3.8,<3.11
+tabulate>=0.9
+pytest>=8,<9
+# Exact sparse solve baseline
+cvxpy>=1.4,<1.8
+# Animations and rollout videos
+imageio>=2.33
+pillow>=10

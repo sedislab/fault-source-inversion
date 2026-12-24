@@ -76,16 +76,6 @@ If FSI is useful in your work, please cite the paper:
 }
 ```
 
-## Contributing
-
-Contributions are welcome, from a fixed typo to a new baseline or embodiment. Run the test suite before opening a pull request:
-
-```bash
-python -m pytest tests
-```
-
-[CONTRIBUTING.md](CONTRIBUTING.md) has the pull-request flow and the house style.
-
 ## License
 
 FSI is the work of the anonymous authors. It is dual licensed under either [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option.
