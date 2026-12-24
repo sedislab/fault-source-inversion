@@ -128,7 +128,7 @@ def fig_identifiability():
     fig.tight_layout(w_pad=1.8)
     print("wrote", save(fig, f"{F}/fig_identifiability"))
 
-for fn in (fig_multifault, fig_transfer, fig_severity, fig_identifiability):
+for fn in (fig_multifault, fig_transfer, fig_identifiability):
     try:
         fn()
     except Exception as e:
