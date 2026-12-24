@@ -83,25 +83,25 @@ Command, for all four: `python scripts/eval_embodiment.py --data "$FSI_ROOT/data
 Tier: data.
 
 12. Franka, actuator faults (`franka_v9`, 7 candidates, chance 0.143, floor 0.150): FSI 0.474 ± 0.019, best baseline TranAD 0.444 ± 0.029, margin over floor +0.324.
-Tolerance: TODO (author). Note: TranAD's own score moves between dataset builds (0.444 to 0.484), because each build retrains f_θ from a different seed, so FSI and TranAD are close on this gated protocol. See claim 16.
+Tolerance: no fixed bound; compare against the reported standard deviation over seeds. Note: TranAD's own score moves between dataset builds (0.444 to 0.484), because each build retrains f_θ from a different seed, so FSI and TranAD are close on this gated protocol. See claim 16.
 
 13. ANYmal, actuator faults (`anymal_v7`, 12 candidates, chance 0.083, floor 0.069): FSI 0.832 ± 0.011, best baseline FSI-RBC 0.431, margin +0.763.
-Tolerance: TODO (author).
+Tolerance: no fixed bound; compare against the reported standard deviation over seeds.
 
 14. Franka, actuator and encoder faults (`franka_sensor`, 14 candidates, chance 0.071, floor 0.012): FSI 0.854 ± 0.008, best baseline GraphSL 0.555 ± 0.055, margin +0.842.
-Tolerance: TODO (author).
+Tolerance: no fixed bound; compare against the reported standard deviation over seeds.
 
 15. ANYmal, actuator, encoder, IMU and foot faults (`anymal_sensor`, 17 candidates, chance 0.059, floor 0.056): FSI 0.877 ± 0.010, best baseline TranAD 0.354 ± 0.049, margin +0.821.
-Tolerance: TODO (author).
+Tolerance: no fixed bound; compare against the reported standard deviation over seeds.
 
 16. Ungated, on the same builds, FSI also leads: Franka 0.359 ± 0.009 against GDN 0.298 ± 0.026 and TranAD 0.286 ± 0.022; ANYmal 0.822 ± 0.006 against GraphSL 0.322.
 Command: as above, then `python scripts/paper/results_summary.py`.
-Tolerance: TODO (author).
+Tolerance: no fixed bound; compare against the reported standard deviation over seeds.
 Tier: data.
 
 17. FSI has the best plain top-1 and the best graph-Wasserstein error on every corpus, so its wrong answers land closer to the true source (Franka: 0.50 hops against TranAD's 1.37).
 Command: as for claims 12 to 15; read the `top1` and `w1g` columns.
-Tolerance: TODO (author).
+Tolerance: no fixed bound; compare against the reported standard deviation over seeds.
 Tier: data.
 
 18. Split by fault family (hard episodes, detection-gated), FSI is the only method strong on every family.
@@ -116,13 +116,13 @@ Tier: data.
 | `zz_constant` | 0.041 | 0.000 | 0.000 | 0.000 | 0.000 | 1.000 |
 
 Command: as for claims 12 to 15, on `franka_sensor` and `anymal_sensor`; the per-family split is `fsi.metrics.localization.per_family`.
-Tolerance: TODO (author).
+Tolerance: no fixed bound; compare against the reported standard deviation over seeds.
 Tier: data.
 Note: the `zz_constant` score of 1.000 on the ANYmal IMU column is an artefact, not a measurement. The IMU is a single node and the lowest-indexed candidate, so a constant scorer that always names it is right on every hard IMU episode by construction. It does not contaminate the totals because the generators draw the fault node uniformly before drawing the kind, which holds the IMU to 6.2% of episodes.
 
 19. In the component sweep on `franka_v8` (3 seeds), the listwise loss is the consistent win: `hard_top1` rises from 0.325 ± 0.004 (per-node loss, no cross-node readout) to 0.351 ± 0.001 with the listwise loss, and to 0.360 ± 0.010 with both changes trained for 140 epochs.
 Command: `python scripts/paper/fsi_sweep.py --data "$FSI_ROOT/data/franka_v8" --out "$FSI_ROOT/results/paper/fsi_sweep" --seeds 3`.
-Tolerance: TODO (author).
+Tolerance: no fixed bound; compare against the reported standard deviation over seeds.
 Tier: data.
 
 ## Data generation claims

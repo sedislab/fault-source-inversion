@@ -3,7 +3,7 @@
 Every number in [CLAIMS.md](CLAIMS.md) comes from one of three tiers. The tiers are ordered by what they need, so you can stop at whichever one your hardware allows.
 
 - **The CPU tier** needs only a CPU and the Python dependencies. It covers the correctness claims and the synthetic benchmark, and it takes a few minutes.
-- **The data tier** needs the processed corpora. It covers every localization, detection, ablation and severity number in the paper. A CPU is enough; a GPU makes training the forward model faster.
+- **The data tier** needs the processed corpora. It covers every localization, detection and ablation number in the paper. A CPU is enough; a GPU makes training the forward model faster.
 - **The simulator tier** needs an NVIDIA GPU and Isaac Lab 2.3.x. It regenerates the corpora from scratch.
 
 All commands run from the repository root. Paths are resolved under `FSI_ROOT`, which defaults to the checkout; [CONFIGURATION.md](CONFIGURATION.md) explains how to move it.
@@ -72,23 +72,22 @@ Each run writes `<tag>_in_distribution.csv` (ungated), `<tag>_DETECTED.csv` (det
 
 ### The paper's analyses
 
-The component sweep behind the README's ablation table:
+The component sweep behind the paper's ablation table:
 
 ```bash
 python scripts/paper/fsi_sweep.py --data "$FSI_ROOT/data/franka_v8" --out "$FSI_ROOT/results/paper/fsi_sweep" --seeds 3
 ```
 
-The detection, severity, identifiability and metric-validity analyses, and the per-component ablation, run on the `franka_v6` and `anymal_v4` builds (the ablation and detection-seed scripts rebuild from the raw `franka_v4` and `anymal_v4` rollouts). The SLURM job files next to each script show the settings used for the paper:
+The detection, identifiability and metric-validity analyses, and the per-component ablation, run on the `franka_v6` and `anymal_v4` builds (the ablation and detection-seed scripts rebuild from the raw `franka_v4` and `anymal_v4` rollouts). The SLURM job files next to each script show the settings used for the paper:
 
 | analysis | command | job file |
 | --- | --- | --- |
 | detection and conformal | `python scripts/paper/detection_conformal.py` then `detection_conformal_summary.py` | `detection_conf.sbatch` |
 | detection over seeds | `python scripts/paper/detection_seeds.py --emb franka --seed 0` for each embodiment and seed, then `detection_merge.py` | `detection_run.sbatch` |
-| severity | `python scripts/paper/severity_run.py --split_seeds 0 1 2 3 4 --model_seeds 5`, then `severity_agg.py` | `severity_job.sbatch` (GPU) or `severity_job_cpu.sbatch` |
 | identifiability | `python scripts/paper/identifiability_confusion.py --seeds 5 --perms 2000` | `identifiability_job.sbatch` |
 | component ablation | `bash scripts/paper/ablation_submit.sh franka` (and `anymal`), then `ablation_collect.py` | submits one job per arm |
 
-On a SLURM cluster, set `SBATCH_ACCOUNT` and `SBATCH_PARTITION` first (see [CONFIGURATION.md](CONFIGURATION.md)) and submit from the repository root, for example `sbatch scripts/paper/severity_job.sbatch`.
+On a SLURM cluster, set `SBATCH_ACCOUNT` and `SBATCH_PARTITION` first (see [CONFIGURATION.md](CONFIGURATION.md)) and submit from the repository root, for example `sbatch scripts/paper/detection_conf.sbatch`.
 
 ### Figures
 
@@ -120,7 +119,7 @@ scripts/isaac/run_in_container.sh scripts/isaac/gen_anymal_sensor.py --headless
 | `scripts/isaac/gen_franka_sensor.py` | `raw/franka_sensor` | adds encoder faults inside the servo loop |
 | `scripts/isaac/gen_anymal_sensor.py` | `raw/anymal_sensor` | adds encoder, IMU and foot-contact faults |
 
-Pass `--out` to write a differently named corpus. **TODO (author): record the exact generator and arguments that produced `franka_v9`, `anymal_v7` and `franka_v8`.**
+Pass `--out` to write a differently named corpus. The generator arguments behind `franka_v9`, `anymal_v7` and `franka_v8` are not documented here, so start from the processed corpora to check the paper's numbers on those three.
 
 `scripts/isaac/probes/` holds the short diagnostics used while building the generators (environment inspection, actuator and sensor binding probes). `scripts/legacy/` holds the first Franka and ANYmal pipeline, kept for reference; its generators used fault mechanisms that do not bind on ANYmal-C, which is why the v2 generators exist.
 
