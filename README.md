@@ -20,7 +20,7 @@ A robot fault does not always show up where it started.Fault source inversion se
 Everything below runs on a CPU, with no simulator:
 
 ```bash
-git clone https://github.com/sedislab/fault-source-inversion
+# Download this repository as a ZIP from this page and unzip it first
 cd fault-source-inversion
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
@@ -69,9 +69,9 @@ Nothing in the code depends on a particular machine. Data and results live under
 If FSI is useful in your work, please cite the paper:
 
 ```bibtex
-@misc{aning2026fsi,
+@misc{anonymous2026fsi,
     title={Amortized Inverse Source Recovery for Fault Isolation in Robotic Systems},
-    author={Abena Aning and Ernest Bonnah},
+    author={Anonymous Authors},
     year={2026}
 }
 ```
@@ -88,4 +88,4 @@ python -m pytest tests
 
 ## License
 
-FSI is the work of Abena Aning, Ernest Bonnah, and the SeDIS Lab at Baylor University. It is dual licensed under either [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option.
+FSI is the work of the anonymous authors. It is dual licensed under either [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option.
